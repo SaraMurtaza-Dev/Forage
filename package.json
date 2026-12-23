@@ -1,0 +1,20 @@
+{
+  "name": "forage",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Polyglot monorepo for Forage — AI Zero-Waste Kitchen (Next.js web + FastAPI Gemini agent)",
+  "workspaces": [
+    "apps/web"
+  ],
+  "scripts": {
+    "dev:web": "npm --prefix apps/web run dev",
+    "dev:api": "cd apps/api && uv run uvicorn --app-dir src fridge_chef.main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint",
+    "test:api": "cd apps/api && PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v",
+    "install:api": "cd apps/api && uv sync"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
